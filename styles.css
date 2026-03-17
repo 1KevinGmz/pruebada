@@ -1,0 +1,505 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ========== ESTELA DEL MOUSE ========== */
+.trail-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.trail-dot {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(233, 69, 96, 0.6) 0%, rgba(15, 52, 96, 0.3) 50%, transparent 70%);
+  transform: translate(-50%, -50%);
+  animation: fadeTrail 1.5s ease-out forwards;
+  filter: blur(3px);
+}
+
+.trail-dot.warm {
+  background: radial-gradient(circle, rgba(255, 159, 67, 0.6) 0%, rgba(255, 193, 7, 0.3) 50%, transparent 70%);
+}
+
+@keyframes fadeTrail {
+  0% {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.5);
+  }
+}
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  min-height: 100vh;
+  background-size: 400% 400%;
+  animation: gradientMove 15s ease infinite;
+  transition: background 0.8s ease;
+}
+
+/* ========== FONDOS ANIMADOS POR ETIQUETA ========== */
+
+/* Inicio - Azul noche */
+#tab1:checked ~ body,
+body:has(#tab1:checked) {
+  background: linear-gradient(-45deg, #1a1a2e, #2a2a4e, #15152a, #252545);
+  background-size: 400% 400%;
+}
+
+/* Sobre Mí - Púrpura apagado */
+#tab2:checked ~ body,
+body:has(#tab2:checked) {
+  background: linear-gradient(-45deg, #2a1f3d, #3d2d5a, #1f1830, #352850);
+  background-size: 400% 400%;
+}
+
+/* Proyectos - Verde bosque */
+#tab3:checked ~ body,
+body:has(#tab3:checked) {
+  background: linear-gradient(-45deg, #1a2e2a, #2a4540, #152a25, #254540);
+  background-size: 400% 400%;
+}
+
+/* Contacto - Terracota oscuro */
+#tab4:checked ~ body,
+body:has(#tab4:checked) {
+  background: linear-gradient(-45deg, #3d2a2a, #5a3d3d, #301f1f, #4a3535);
+  background-size: 400% 400%;
+}
+
+/* ========== ANIMACIÓN DEL GRADIENTE ========== */
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ========== BOTÓN CAMBIO DE TEMA ========== */
+.theme-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 70px;
+  height: 34px;
+  background: linear-gradient(145deg, #1a1a2e, #2a2a4e);
+  border-radius: 50px;
+  cursor: pointer;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 8px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  transition: all 0.5s ease;
+  isolation: isolate;
+}
+
+.theme-btn i {
+  font-size: 14px;
+  transition: all 0.4s ease;
+  z-index: 1;
+}
+
+.theme-btn .fa-sun {
+  color: #aaa;
+}
+
+.theme-btn .fa-moon {
+  color: #fff;
+}
+
+.toggle-ball {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  background: linear-gradient(145deg, #e94560, #ff6b6b);
+  border-radius: 50%;
+  left: 4px;
+  transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  box-shadow: 0 2px 10px rgba(233, 69, 96, 0.5);
+}
+
+/* Tema cálido activado */
+#theme-toggle:checked ~ .theme-btn {
+  background: linear-gradient(145deg, #fff5e6, #ffe4c4);
+  box-shadow: 0 4px 15px rgba(255, 150, 50, 0.3);
+}
+
+#theme-toggle:checked ~ .theme-btn .toggle-ball {
+  left: 40px;
+  background: linear-gradient(145deg, #ff9f43, #ffc107);
+  box-shadow: 0 2px 10px rgba(255, 159, 67, 0.6);
+}
+
+#theme-toggle:checked ~ .theme-btn .fa-sun {
+  color: #ff9f43;
+  transform: rotate(180deg);
+}
+
+#theme-toggle:checked ~ .theme-btn .fa-moon {
+  color: #ccc;
+}
+
+/* ========== FONDOS TEMA CÁLIDO ========== */
+#theme-toggle:checked ~ .sidebar .tab {
+  background: #ff9f43;
+}
+
+#theme-toggle:checked ~ .sidebar .tab:hover {
+  background: #ffc107;
+}
+
+body:has(#theme-toggle:checked) #tab1:checked ~ .sidebar label[for="tab1"],
+body:has(#theme-toggle:checked) #tab2:checked ~ .sidebar label[for="tab2"],
+body:has(#theme-toggle:checked) #tab3:checked ~ .sidebar label[for="tab3"],
+body:has(#theme-toggle:checked) #tab4:checked ~ .sidebar label[for="tab4"] {
+  background: #e67e22;
+}
+
+/* Fondos cálidos por panel */
+body:has(#theme-toggle:checked #tab1:checked),
+body:has(#theme-toggle:checked):has(#tab1:checked) {
+  background: linear-gradient(-45deg, #ff9a56, #ff6b35, #f7931e, #ffb347);
+  background-size: 400% 400%;
+}
+
+body:has(#theme-toggle:checked):has(#tab2:checked) {
+  background: linear-gradient(-45deg, #f39c12, #e67e22, #d35400, #e74c3c);
+  background-size: 400% 400%;
+}
+
+body:has(#theme-toggle:checked):has(#tab3:checked) {
+  background: linear-gradient(-45deg, #1abc9c, #16a085, #2ecc71, #27ae60);
+  background-size: 400% 400%;
+}
+
+body:has(#theme-toggle:checked):has(#tab4:checked) {
+  background: linear-gradient(-45deg, #e74c3c, #c0392b, #ff6b6b, #ee5a5a);
+  background-size: 400% 400%;
+}
+
+/* Paneles tema cálido */
+#theme-toggle:checked ~ .main-content .panel {
+  background: rgba(255, 255, 255, 0.98);
+}
+
+#theme-toggle:checked ~ .main-content .panel h1 {
+  color: #d35400;
+}
+
+#theme-toggle:checked ~ .main-content .foto-circulo {
+  background: #ff9f43;
+}
+
+#theme-toggle:checked ~ .main-content .icono-red {
+  background: #ff9f43;
+}
+
+#theme-toggle:checked ~ .main-content .icono-red:hover {
+  background: #e67e22;
+  box-shadow: 0 8px 20px rgba(230, 126, 34, 0.4);
+}
+
+#theme-toggle:checked ~ .main-content .contacto-info i {
+  color: #e67e22;
+}
+
+/* Botón CV tema cálido */
+#theme-toggle:checked ~ .main-content .btn-cv {
+  background: linear-gradient(145deg, #ff9f43, #ffc107);
+  box-shadow: 0 5px 15px rgba(255, 159, 67, 0.4);
+}
+
+#theme-toggle:checked ~ .main-content .btn-cv:hover {
+  box-shadow: 0 8px 25px rgba(255, 159, 67, 0.5);
+  background: linear-gradient(145deg, #ffc107, #ff9f43);
+}
+
+/* ========== BARRA LATERAL ========== */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 100;
+}
+
+/* ========== ETIQUETAS / TABS ========== */
+.tab {
+  background: #e94560;
+  color: white;
+  padding: 15px 25px;
+  margin: 8px 0;
+  cursor: pointer;
+  border-radius: 0 8px 8px 0;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  transform: translateX(-5px);
+  box-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+  position: relative;
+  z-index: 100;
+}
+
+.tab:hover {
+  transform: translateX(10px);
+  background: #ff6b6b;
+}
+
+/* ========== CONTENEDOR PRINCIPAL ========== */
+.main-content {
+  margin-left: 150px;
+  min-height: 100vh;
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ========== PANELES DE CONTENIDO ========== */
+.panel {
+  display: none;
+  background: rgba(255,255,255,0.95);
+  border-radius: 20px;
+  padding: 50px;
+  max-width: 700px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  position: relative;
+  z-index: 50;
+}
+
+.panel h1 {
+  font-family: 'Silkscreen', cursive;
+  color: #1a1a2e;
+  margin-bottom: 20px;
+  font-size: 2.2rem;
+  letter-spacing: 1px;
+}
+
+.panel p {
+  font-family: 'Quicksand', sans-serif;
+  color: #444;
+  line-height: 1.8;
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-bottom: 15px;
+}
+
+/* ========== PANEL INICIO ========== */
+.inicio-container {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+.foto-wrapper {
+  position: relative;
+  flex-shrink: 0;
+  width: 220px;
+  height: 220px;
+}
+
+.foto-circulo {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: #1a1a2e;
+  border-radius: 50%;
+  top: 25px;
+  left: -10px;
+  z-index: 0;
+}
+
+.foto-perfil {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  top: 0;
+  left: 10px;
+  z-index: 1;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.inicio-texto {
+  flex: 1;
+}
+
+.inicio-texto h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.inicio-texto p {
+  text-align: center;
+  line-height: 1.9;
+}
+
+/* ========== PANEL PROYECTOS ========== */
+.proyectos-container {
+  text-align: center;
+}
+
+.proyectos-container h1 {
+  margin-bottom: 25px;
+}
+
+.proyectos-container p {
+  margin-bottom: 35px;
+  line-height: 1.9;
+}
+
+.iconos-redes {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+}
+
+.icono-red {
+  width: 45px;
+  height: 45px;
+  background: #1a1a2e;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  color: white;
+  font-size: 20px;
+}
+
+.icono-red:hover {
+  background: #e94560;
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(233, 69, 96, 0.4);
+  color: white;
+}
+
+/* ========== PANEL CONTACTO ========== */
+.contacto-container {
+  text-align: center;
+}
+
+.contacto-container h1 {
+  margin-bottom: 15px;
+}
+
+.contacto-container > p {
+  margin-bottom: 25px;
+  font-size: 1.15rem;
+}
+
+.contacto-info {
+  margin-bottom: 30px;
+}
+
+.contacto-info p {
+  margin-bottom: 12px;
+  font-size: 1.05rem;
+}
+
+.contacto-info i {
+  color: #e94560;
+  margin-right: 10px;
+  width: 20px;
+}
+
+.contacto-container .iconos-redes {
+  margin-bottom: 35px;
+}
+
+/* Botón Hoja de vida */
+.btn-cv {
+  display: inline-block;
+  background: linear-gradient(145deg, #e94560, #ff6b6b);
+  color: white;
+  padding: 12px 30px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 30px;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(233, 69, 96, 0.4);
+}
+
+.btn-cv i {
+  margin-right: 8px;
+}
+
+.btn-cv:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(233, 69, 96, 0.5);
+  background: linear-gradient(145deg, #ff6b6b, #e94560);
+}
+
+.copyright {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #ddd;
+}
+
+.copyright p {
+  font-size: 0.9rem;
+  color: #777;
+}
+
+.copyright i {
+  margin-right: 5px;
+}
+
+/* ========== ANIMACIÓN DE VIENTO (DESLIZA DESDE DERECHA) ========== */
+@keyframes slideFromRight {
+  0% {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ========== ESTADO ACTIVO DE LAS ETIQUETAS ========== */
+#tab1:checked ~ .sidebar label[for="tab1"],
+#tab2:checked ~ .sidebar label[for="tab2"],
+#tab3:checked ~ .sidebar label[for="tab3"],
+#tab4:checked ~ .sidebar label[for="tab4"] {
+  transform: translateX(15px);
+  background: #0f3460;
+  box-shadow: 5px 5px 15px rgba(0,0,0,0.4);
+}
+
+/* ========== MOSTRAR PANEL CON ANIMACIÓN ========== */
+#tab1:checked ~ .main-content .panel-1,
+#tab2:checked ~ .main-content .panel-2,
+#tab3:checked ~ .main-content .panel-3,
+#tab4:checked ~ .main-content .panel-4 {
+  display: block;
+  animation: slideFromRight 0.5s ease forwards;
+}

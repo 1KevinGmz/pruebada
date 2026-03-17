@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Portafolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    
+
+    <!-- Contenedor para la estela del mouse -->
+  <div class="trail-container" id="trailContainer"></div>
+
+
+  <!-- Botón cambio de tema -->
+  <input type="checkbox" id="theme-toggle" hidden>
+  <label for="theme-toggle" class="theme-btn">
+    <i class="fa-solid fa-sun"></i>
+    <i class="fa-solid fa-moon"></i>
+    <span class="toggle-ball"></span>
+  </label>
+
+
+  <!-- Botones -->
+  <input type="radio" name="tabs" id="tab1" checked hidden>
+  <input type="radio" name="tabs" id="tab2" hidden>
+  <input type="radio" name="tabs" id="tab3" hidden>
+  <input type="radio" name="tabs" id="tab4" hidden>
+
+  <!-- Barra lateral con etiquetas -->
+  <nav class="sidebar">
+    <label for="tab1" class="tab">Inicio</label>
+    <label for="tab2" class="tab">Sobre Mí</label>
+    <label for="tab3" class="tab">Proyectos</label>
+    <label for="tab4" class="tab">Contacto</label>
+  </nav>
+
+  <!-- Contenido principal -->
+  <main class="main-content">
+    
+    <!-- Sección Inicio -->
+    <section class="panel panel-1">
+      <div class="inicio-container">
+        <div class="foto-wrapper">
+          <div class="foto-circulo"></div>
+          <img src="img/img1.jpg" alt="Mi foto" class="foto-perfil">
+        </div>
+        <div class="inicio-texto">
+          <h1>¿Quién soy?</h1>
+          <p>Mi nombre es Kevin Ramos, soy un joven de 20 años con formación técnica en programación, curioso y con muchas ganas de aprender. Me considero una persona responsable, puntual y creativa, con facilidad para adaptarme a diferentes entornos y asumir nuevos retos. Me interesan los proyectos que generen impacto positivo y tengan un enfoque social. Disfruto aprender de cada experiencia, mejorar continuamente y poner dedicación en todo lo que hago. También me destaco por comunicarme bien y organizar mis tareas con atención y detalle.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Sobre Mí -->
+   <section class="panel panel-2">
+      <div class="inicio-container">
+        <div class="foto-wrapper">
+          <div class="foto-circulo"></div>
+          <img src="img/img2.webp" alt="Sobre mí" class="foto-perfil">
+        </div>
+        <div class="inicio-texto">
+          <h1>Sobre Mí</h1>
+          <p>Soy un futuro desarrollador web, estudiante de ingeniería de software con labores en soporte de infraestructura. Soy de la ciudad de Bogotá, residente en Bosa. Desde muy joven me enamoré de la tecnología y todo el campo relacionado, lo que me ha permitido aprender desde la estructura de hardware de un pc hasta la infraestructura de un servidor. En el futuro me gustaría trabajar como desarrollador backend, considero que es mi fuerte.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Proyectos -->
+     <section class="panel panel-3">
+      <div class="proyectos-container">
+        <h1>Mis Proyectos</h1>
+        <p>Cuento con un amplio catálogo de proyectos desarrollados en diferentes lenguajes y tecnologías como CSS, C#, C++, Python, Angular, Odoo, .NET y ASP.NET. He trabajado en la creación de módulos para Odoo ERP orientados a la gestión de eventos mediante un sistema de tickets, integrando funciones administrativas y de control. En Python he desarrollado automatizaciones que optimizan tareas y mejoran la eficiencia de distintos procesos. Además, en Angular, .NET y ASP.NET he participado en la construcción de soluciones e-commerce, aplicando buenas prácticas de arquitectura, integración y experiencia de usuario.</p>
+        
+        <div class="iconos-redes">
+          <a href="https://github.com" target="_blank" class="icono-red">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a href="https://git-scm.com" target="_blank" class="icono-red">
+            <i class="fa-brands fa-git-alt"></i>
+          </a>
+          <a href="https://gitlab.com" target="_blank" class="icono-red">
+            <i class="fa-brands fa-gitlab"></i>
+          </a>
+          <a href="https://linkedin.com" target="_blank" class="icono-red">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Contacto -->
+    <section class="panel panel-4">
+      <div class="contacto-container">
+        <h1>Contacto</h1>
+        <p>¿Quieres trabajar conmigo? ¡Escríbeme!</p>
+        <div class="contacto-info">
+          <p><i class="fa-solid fa-envelope"></i> keramos@ucompensar.edu.co</p>
+          <p><i class="fa-solid fa-phone"></i> Cel: 3022962629</p>
+        </div>
+        <a href="img/CV.pdf" target="_blank" class="btn-cv">
+          <i class="fa-solid fa-file-pdf"></i> Hoja de vida
+        </a>
+        <div class="iconos-redes">
+          <a href="https://wa.me/573022962629" target="_blank" class="icono-red">
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+          <a href="https://facebook.com" target="_blank" class="icono-red">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="https://instagram.com" target="_blank" class="icono-red">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+        </div>
+        <div class="copyright">
+          <p><i class="fa-regular fa-copyright"></i> 2025 - Todos los derechos reservados</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+ <!--Script para rastro del mouse--> 
+ <script>
+    const trailContainer = document.getElementById('trailContainer');
+    let lastX = 0, lastY = 0;
+    let throttle = false;
+
+    const excludeElements = document.querySelectorAll('.panel, .tab, .theme-btn, .icono-red');
+
+    function isOverExcluded(x, y) {
+      for (const el of excludeElements) {
+        const rect = el.getBoundingClientRect();
+        if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    document.addEventListener('mousemove', (e) => {
+      if (throttle) return;
+      throttle = true;
+
+      setTimeout(() => { throttle = false; }, 30);
+
+      if (isOverExcluded(e.clientX, e.clientY)) return;
+
+      const dx = Math.abs(e.clientX - lastX);
+      const dy = Math.abs(e.clientY - lastY);
+      if (dx < 10 && dy < 10) return;
+
+      lastX = e.clientX;
+      lastY = e.clientY;
+
+      const dot = document.createElement('div');
+      dot.className = 'trail-dot';
+      dot.style.left = e.clientX + 'px';
+      dot.style.top = e.clientY + 'px';
+
+      const isWarm = document.getElementById('theme-toggle').checked;
+      if (isWarm) {
+        dot.classList.add('warm');
+      }
+
+      trailContainer.appendChild(dot);
+
+      setTimeout(() => {
+        dot.remove();
+      }, 1500);
+    });
+  </script>
+
+</body>
+</html>
